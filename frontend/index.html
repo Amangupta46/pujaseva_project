@@ -1,0 +1,2311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PujaSeva - Online Puja Booking Platform</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Custom CSS */
+        :root {
+            --primary-color: #f59e0b;
+            --secondary-color: #3b82f6;
+            --dark-color: #1f2937;
+            --light-color: #f9fafb;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+        }
+
+        /* Hero Slider */
+        .hero-slider {
+            height: 600px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .carousel-item {
+            height: 600px;
+        }
+
+        .carousel-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+        }
+
+        .carousel-caption {
+            background: rgba(0, 0, 0, 0.6);
+            padding: 30px;
+            border-radius: 15px;
+            bottom: 50%;
+            transform: translateY(50%);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .carousel-caption h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .carousel-caption p {
+            font-size: 1.2rem;
+            margin-bottom: 25px;
+        }
+
+        /* Carousel Controls */
+        .carousel-control-prev,
+        .carousel-control-next {
+            width: 50px;
+            height: 50px;
+            background: rgba(0,0,0,0.5);
+            border-radius: 50%;
+            top: 50%;
+            transform: translateY(-50%);
+            opacity: 0.7;
+        }
+
+        .carousel-control-prev:hover,
+        .carousel-control-next:hover {
+            opacity: 1;
+        }
+
+        /* Carousel Indicators */
+        .carousel-indicators button {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin: 0 5px;
+        }
+
+        /* Features */
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto;
+            border-radius: 50%;
+            background-color: rgba(245, 158, 11, 0.1);
+        }
+
+        /* Step Numbers */
+        .step-number {
+            width: 60px;
+            height: 60px;
+            background-color: var(--primary-color);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: bold;
+            margin: 0 auto;
+        }
+
+        /* Card Hover Effects */
+        .card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1) !important;
+        }
+
+        /* Navbar */
+        .navbar {
+            padding: 0.5rem 0;
+            background-color: rgba(255, 255, 255, 0.98) !important;
+            -webkit-backdrop-filter: blur(10px);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid #eee;
+        }
+
+        .navbar-brand {
+            font-size: 1.8rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-link {
+            font-weight: 500;
+            margin: 0 0.5rem;
+            position: relative;
+        }
+
+        .nav-link:hover {
+            color: var(--primary-color) !important;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary-color);
+            transition: width 0.3s;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        /* Language Switcher in Navbar */
+        .language-switcher-nav {
+            margin-left: 15px;
+        }
+
+        .language-switcher-nav .form-select {
+            width: auto;
+            padding: 0.25rem 2rem 0.25rem 0.75rem;
+            font-size: 0.875rem;
+            border: 1px solid #dee2e6;
+            border-radius: 20px;
+            cursor: pointer;
+            background-color: white;
+        }
+
+        .language-switcher-nav .form-select:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 0.25rem rgba(245, 158, 11, 0.25);
+        }
+
+        /* Footer */
+        footer a:hover {
+            color: var(--primary-color) !important;
+        }
+
+        .social-icons a {
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.1);
+        }
+
+        .social-icons a:hover {
+            transform: translateY(-3px);
+            background: var(--primary-color);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero-slider {
+                height: 400px;
+            }
+            
+            .carousel-item {
+                height: 400px;
+            }
+            
+            .carousel-caption {
+                padding: 15px;
+                bottom: 30%;
+                transform: translateY(0);
+            }
+            
+            .carousel-caption h1 {
+                font-size: 2rem;
+            }
+            
+            .carousel-caption p {
+                font-size: 1rem;
+            }
+            
+            .btn-lg {
+                padding: 0.5rem 1rem;
+                font-size: 1rem;
+            }
+            
+            .navbar-nav {
+                text-align: center;
+                padding-top: 1rem;
+            }
+
+            .language-switcher-nav {
+                margin: 10px auto;
+                text-align: center;
+            }
+
+            .navbar-brand {
+                font-size: 1.5rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero-slider {
+                height: 350px;
+            }
+            
+            .carousel-item {
+                height: 350px;
+            }
+            
+            .carousel-caption {
+                bottom: 20%;
+                padding: 10px;
+            }
+            
+            .carousel-caption h1 {
+                font-size: 1.5rem;
+            }
+            
+            .carousel-caption .btn {
+                padding: 0.3rem 0.8rem;
+                font-size: 0.9rem;
+            }
+            
+            .step-number {
+                width: 50px;
+                height: 50px;
+                font-size: 20px;
+            }
+            
+            .feature-icon i {
+                font-size: 2rem;
+            }
+
+            .carousel-caption p {
+                font-size: 0.9rem;
+                margin-bottom: 15px;
+            }
+        }
+
+        /* Booking Form */
+        .booking-form {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Donation Cards */
+        .donation-card {
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .donation-card:hover {
+            border-color: var(--primary-color) !important;
+            background-color: rgba(245, 158, 11, 0.05);
+        }
+
+        .donation-card.active {
+            border-color: var(--primary-color) !important;
+            background-color: rgba(245, 158, 11, 0.1);
+        }
+
+        /* Loading Animation */
+        .loading-spinner {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            border: 3px solid rgba(245, 158, 11, 0.3);
+            border-radius: 50%;
+            border-top-color: var(--primary-color);
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Alert */
+        .alert-success {
+            background-color: #d1fae5;
+            border-color: #34d399;
+            color: #065f46;
+        }
+
+        .alert-error {
+            background-color: #fee2e2;
+            border-color: #f87171;
+            color: #991b1b;
+        }
+
+        /* Puja Cards */
+        .puja-card {
+            border: none;
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        .puja-card img {
+            height: 200px;
+            object-fit: cover;
+            width: 100%;
+            object-position: center;
+        }
+
+        /* Testimonial Cards */
+        .testimonial-card {
+            border-left: 4px solid var(--primary-color);
+        }
+
+        /* Contact Form */
+        .contact-form input,
+        .contact-form textarea {
+            border-radius: 8px;
+            border: 1px solid #ddd;
+            padding: 12px;
+        }
+
+        .contact-form input:focus,
+        .contact-form textarea:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 0.25rem rgba(245, 158, 11, 0.25);
+        }
+
+        /* Custom Slider Controls */
+        .slider-controls {
+            position: absolute;
+            bottom: 20px;
+            left: 0;
+            right: 0;
+            text-align: center;
+            z-index: 10;
+        }
+
+        .slider-nav-btn {
+            width: 40px;
+            height: 40px;
+            background: rgba(0,0,0,0.6);
+            border: none;
+            border-radius: 50%;
+            color: white;
+            margin: 0 5px;
+            transition: all 0.3s;
+        }
+
+        .slider-nav-btn:hover {
+            background: var(--primary-color);
+        }
+
+        /* Auto-slide indicator */
+        .slider-progress {
+            height: 3px;
+            background: rgba(255,255,255,0.3);
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+        }
+
+        .slider-progress-bar {
+            height: 100%;
+            background: var(--primary-color);
+            width: 0%;
+            transition: width 5s linear;
+        }
+
+        /* Fade animation for slides */
+        .carousel-fade .carousel-item {
+            opacity: 0;
+            transition-property: opacity;
+            transform: none;
+        }
+
+        .carousel-fade .carousel-item.active,
+        .carousel-fade .carousel-item-next.carousel-item-start,
+        .carousel-fade .carousel-item-prev.carousel-item-end {
+            opacity: 1;
+        }
+
+        .carousel-fade .active.carousel-item-start,
+        .carousel-fade .active.carousel-item-end {
+            opacity: 0;
+        }
+
+        /* Hindi Font Support */
+        .hindi-text {
+            font-family: 'Noto Sans Devanagari', 'Inter', sans-serif;
+        }
+
+        /* Image Fix for All Images */
+        .fixed-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+        }
+
+        /* Better image display for puja cards */
+        .card-img-container {
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .card-img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            transition: transform 0.5s ease;
+        }
+
+        .card:hover .card-img-container img {
+            transform: scale(1.05);
+        }
+
+        /* User Dashboard */
+        .user-dashboard {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 15px;
+        }
+
+        /* Modal Styles */
+        .modal-content {
+            border-radius: 15px;
+            border: none;
+        }
+
+        /* Login/Register Forms */
+        .auth-form {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        /* Progress Steps */
+        .progress-step {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #e9ecef;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: #6c757d;
+        }
+
+        .progress-step.active {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        /* OTP Input */
+        #otpInput {
+            font-size: 24px;
+            letter-spacing: 10px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation with Language Switcher -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="#home">
+                <i class="fas fa-pray text-warning me-2"></i>
+                <span class="fw-bold">PujaSeva</span>
+            </a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-label="Toggle navigation" title="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#home">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#services">Puja Services</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#pandits">Pandits</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#donation">Donation</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#blog">Blog</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">Contact</a>
+                    </li>
+                    
+                    <!-- User Authentication Links -->
+                    <li class="nav-item" id="authLinks">
+                        <div class="d-flex gap-2">
+                            <button class="btn btn-outline-primary btn-sm" onclick="openLoginModal()">
+                                <i class="fas fa-sign-in-alt"></i> Login
+                            </button>
+                            <button class="btn btn-warning btn-sm" onclick="openRegisterModal()">
+                                <i class="fas fa-user-plus"></i> Register
+                            </button>
+                        </div>
+                    </li>
+                    
+                    <!-- User Dashboard Link (Hidden by default) -->
+                    <li class="nav-item d-none" id="userDashboardLink">
+                        <div class="dropdown">
+                            <button class="btn btn-primary dropdown-toggle" type="button" id="userDropdown" data-bs-toggle="dropdown">
+                                <i class="fas fa-user-circle"></i> <span id="userName">User</span>
+                            </button>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="#dashboard" onclick="openDashboard()"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+                                <li><a class="dropdown-item" href="#bookings" onclick="showMyBookings()"><i class="fas fa-calendar-check"></i> My Bookings</a></li>
+                                <li><a class="dropdown-item" href="#profile" onclick="showProfile()"><i class="fas fa-user-edit"></i> Profile</a></li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li><a class="dropdown-item text-danger" href="#" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+                            </ul>
+                        </div>
+                    </li>
+                    
+                    <!-- Language Switcher in Navbar -->
+                    <li class="nav-item language-switcher-nav">
+                        <select id="languageSelect" class="form-select form-select-sm" title="Select Language" aria-label="Select Language">
+                            <option value="en">English</option>
+                            <option value="hi">हिंदी</option>
+                        </select>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Photo Slider Section -->
+    <section class="hero-slider" id="home">
+        <div id="pujaCarousel" class="carousel slide carousel-fade" data-bs-ride="carousel">
+            <!-- Indicators -->
+            <div class="carousel-indicators">
+                <button type="button" data-bs-target="#pujaCarousel" data-bs-slide-to="0" class="active" title="Slide 1: Ganesh Puja"></button>
+                <button type="button" data-bs-target="#pujaCarousel" data-bs-slide-to="1" title="Slide 2: Satyanarayan Puja"></button>
+                <button type="button" data-bs-target="#pujaCarousel" data-bs-slide-to="2" title="Slide 3: Rudrabhishek"></button>
+                <button type="button" data-bs-target="#pujaCarousel" data-bs-slide-to="3" title="Slide 4: Hawan"></button>
+                <button type="button" data-bs-target="#pujaCarousel" data-bs-slide-to="4" title="Slide 5: Lakshmi Puja"></button>
+            </div>
+            
+            <!-- Slides -->
+            <div class="carousel-inner">
+                <!-- Slide 1 -->
+                <div class="carousel-item active">
+                    <img src="gemini5.png" class="d-block w-100 fixed-image" alt="Ganesh Puja">
+                    <div class="carousel-caption">
+                        <h1>Book Ganesh Puja Online</h1>
+                        <p>Remove obstacles and begin new ventures with blessings of Lord Ganesha. 
+                           Performed by experienced pandits with proper rituals.</p>
+                        <div class="d-flex gap-3 justify-content-center flex-wrap">
+                            <a href="#booking" class="btn btn-warning btn-lg">
+                                <i class="fas fa-calendar-check me-2"></i> Book Now
+                            </a>
+                            <a href="#services" class="btn btn-outline-light btn-lg">
+                                <i class="fas fa-info-circle me-2"></i> Learn More
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Slide 2 -->
+                <div class="carousel-item">
+                    <img src="gemini1.png" class="d-block w-100 fixed-image" alt="Satyanarayan Puja">
+                    <div class="carousel-caption">
+                        <h1>Satyanarayan Puja for Family Peace</h1>
+                        <p>Bring peace, prosperity and happiness to your family with traditional 
+                           Satyanarayan Katha performed at your home.</p>
+                        <div class="d-flex gap-3 justify-content-center flex-wrap">
+                            <a href="#booking" class="btn btn-warning btn-lg">
+                                <i class="fas fa-calendar-check me-2"></i> Book Now
+                            </a>
+                            <a href="#services" class="btn btn-outline-light btn-lg">
+                                <i class="fas fa-info-circle me-2"></i> Learn More
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Slide 3 -->
+                <div class="carousel-item">
+                    <img src="gemini3.png" class="d-block w-100 fixed-image" alt="Rudrabhishek">
+                    <div class="carousel-caption">
+                        <h1>Powerful Rudrabhishek Puja</h1>
+                        <p>Experience the divine energy of Lord Shiva with authentic Rudrabhishek 
+                           performed by Vedic scholars for health and prosperity.</p>
+                        <div class="d-flex gap-3 justify-content-center flex-wrap">
+                            <a href="#booking" class="btn btn-warning btn-lg">
+                                <i class="fas fa-calendar-check me-2"></i> Book Now
+                            </a>
+                            <a href="#services" class="btn btn-outline-light btn-lg">
+                                <i class="fas fa-info-circle me-2"></i> Learn More
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Slide 4 -->
+                <div class="carousel-item">
+                    <img src="gemini4.png" class="d-block w-100 fixed-image" alt="Hawan">
+                    <div class="carousel-caption">
+                        <h1>Sacred Hawan & Yagya</h1>
+                        <p>Purify your surroundings and invite positive energies with traditional 
+                           Hawan ceremonies performed with proper Vedic mantras.</p>
+                        <div class="d-flex gap-3 justify-content-center flex-wrap">
+                            <a href="#booking" class="btn btn-warning btn-lg">
+                                <i class="fas fa-calendar-check me-2"></i> Book Now
+                            </a>
+                            <a href="#services" class="btn btn-outline-light btn-lg">
+                                <i class="fas fa-info-circle me-2"></i> Learn More
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Slide 5 -->
+                <div class="carousel-item">
+                    <img src="gemini5.png" class="d-block w-100 fixed-image" alt="Lakshmi Puja">
+                    <div class="carousel-caption">
+                        <h1>Lakshmi Puja for Wealth</h1>
+                        <p>Invoke blessings of Goddess Lakshmi for wealth, prosperity and 
+                           abundance in your life and business.</p>
+                        <div class="d-flex gap-3 justify-content-center flex-wrap">
+                            <a href="#booking" class="btn btn-warning btn-lg">
+                                <i class="fas fa-calendar-check me-2"></i> Book Now
+                            </a>
+                            <a href="#services" class="btn btn-outline-light btn-lg">
+                                <i class="fas fa-info-circle me-2"></i> Learn More
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Controls -->
+            <button class="carousel-control-prev" type="button" data-bs-target="#pujaCarousel" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Previous</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#pujaCarousel" data-bs-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Next</span>
+            </button>
+            
+            <!-- Progress Bar -->
+            <div class="slider-progress">
+                <div class="slider-progress-bar" id="sliderProgress"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="py-5">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="fw-bold" data-en="Why Choose PujaSeva?" data-hi="पूजासेवा क्यों चुनें?">Why Choose PujaSeva?</h2>
+                <p class="text-muted" data-en="We provide the best online puja booking experience" data-hi="हम सर्वश्रेष्ठ ऑनलाइन पूजा बुकिंग अनुभव प्रदान करते हैं">We provide the best online puja booking experience</p>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-md-3">
+                    <div class="card border-0 shadow-sm h-100 text-center p-4">
+                        <div class="feature-icon mb-3">
+                            <i class="fas fa-user-check fa-3x text-warning"></i>
+                        </div>
+                        <h5 data-en="Verified Pandits" data-hi="सत्यापित पंडित">Verified Pandits</h5>
+                        <p class="text-muted" data-en="All our pandits are verified with proper credentials and experience" data-hi="हमारे सभी पंडित उचित प्रमाण पत्र और अनुभव के साथ सत्यापित हैं">All our pandits are verified with proper credentials and experience</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-3">
+                    <div class="card border-0 shadow-sm h-100 text-center p-4">
+                        <div class="feature-icon mb-3">
+                            <i class="fas fa-shield-alt fa-3x text-primary"></i>
+                        </div>
+                        <h5 data-en="Secure Payment" data-hi="सुरक्षित भुगतान">Secure Payment</h5>
+                        <p class="text-muted" data-en="100% secure online payment with Razorpay integration" data-hi="रज़ोरपे एकीकरण के साथ 100% सुरक्षित ऑनलाइन भुगतान">100% secure online payment with Razorpay integration</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-3">
+                    <div class="card border-0 shadow-sm h-100 text-center p-4">
+                        <div class="feature-icon mb-3">
+                            <i class="fas fa-calendar-alt fa-3x text-success"></i>
+                        </div>
+                        <h5 data-en="Flexible Scheduling" data-hi="लचीला शेड्यूलिंग">Flexible Scheduling</h5>
+                        <p class="text-muted" data-en="Choose date and time that suits your convenience" data-hi="अपनी सुविधानुसार तिथि और समय चुनें">Choose date and time that suits your convenience</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-3">
+                    <div class="card border-0 shadow-sm h-100 text-center p-4">
+                        <div class="feature-icon mb-3">
+                            <i class="fas fa-headset fa-3x text-info"></i>
+                        </div>
+                        <h5 data-en="24/7 Support" data-hi="24/7 समर्थन">24/7 Support</h5>
+                        <p class="text-muted" data-en="Round the clock customer support for all your queries" data-hi="आपकी सभी प्रश्नों के लिए 24/7 ग्राहक समर्थन">Round the clock customer support for all your queries</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Popular Pujas Section -->
+    <section class="py-5 bg-light" id="services">
+        <div class="container">
+            <div class="d-flex justify-content-between align-items-center mb-5">
+                <div>
+                    <h2 class="fw-bold" data-en="Popular Puja Services" data-hi="लोकप्रिय पूजा सेवाएं">Popular Puja Services</h2>
+                    <p class="text-muted" data-en="Most booked puja services by our customers" data-hi="हमारे ग्राहकों द्वारा सबसे अधिक बुक की गई पूजा सेवाएं">Most booked puja services by our customers</p>
+                </div>
+                <a href="#all-services" class="btn btn-outline-primary">
+                    <span data-en="View All" data-hi="सभी देखें">View All</span> <i class="fas fa-arrow-right ms-1"></i>
+                </a>
+            </div>
+            
+            <div class="row g-4" id="pujaList">
+                <!-- Pujas will be loaded dynamically from API -->
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="py-5">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="fw-bold" data-en="How It Works" data-hi="यह कैसे काम करता है">How It Works</h2>
+                <p class="text-muted" data-en="Simple steps to book your puja" data-hi="अपनी पूजा बुक करने के सरल चरण">Simple steps to book your puja</p>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-md-4 text-center">
+                    <div class="step-number mb-3">1</div>
+                    <h5 data-en="Select Puja" data-hi="पूजा चुनें">Select Puja</h5>
+                    <p data-en="Choose from our wide range of puja services" data-hi="हमारी विस्तृत पूजा सेवाओं में से चुनें">Choose from our wide range of puja services</p>
+                </div>
+                <div class="col-md-4 text-center">
+                    <div class="step-number mb-3">2</div>
+                    <h5 data-en="Book Slot" data-hi="स्लॉट बुक करें">Book Slot</h5>
+                    <p data-en="Select preferred date, time and provide details" data-hi="पसंदीदा तिथि, समय चुनें और विवरण प्रदान करें">Select preferred date, time and provide details</p>
+                </div>
+                <div class="col-md-4 text-center">
+                    <div class="step-number mb-3">3</div>
+                    <h5 data-en="Make Payment" data-hi="भुगतान करें">Make Payment</h5>
+                    <p data-en="Pay securely online and receive confirmation" data-hi="सुरक्षित रूप से ऑनलाइन भुगतान करें और पुष्टि प्राप्त करें">Pay securely online and receive confirmation</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking Form Section -->
+    <section class="py-5" id="booking">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="booking-form p-4">
+                        <h2 class="text-center mb-4" data-en="Book Your Puja" data-hi="अपनी पूजा बुक करें">Book Your Puja</h2>
+                        
+                        <form id="bookingForm" onsubmit="submitBooking(event)">
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label class="form-label" data-en="Select Puja" data-hi="पूजा चुनें">Select Puja</label>
+                                    <select class="form-select" id="pujaType" required title="Select a puja service" aria-label="Select puja service">
+                                        <option value="" data-en="Choose puja..." data-hi="पूजा चुनें...">Choose puja...</option>
+                                        <!-- Options will be populated by JavaScript -->
+                                    </select>
+                                </div>
+
+                                
+                                <div class="col-md-6">
+                                    <label class="form-label" data-en="Phone Number" data-hi="फ़ोन नंबर">Phone Number</label>
+                                    <input type="tel" class="form-control" id="phone" required 
+                                           placeholder="+91 98765 43210">
+                                </div>
+                                
+                                <div class="col-12">
+                                    <label class="form-label" data-en="Full Name" data-hi="पूरा नाम">Full Name</label>
+                                    <input type="text" class="form-control" id="fullName" required 
+                                           placeholder="Enter your full name">
+                                </div>
+                                
+                                <div class="col-12">
+                                    <label class="form-label" data-en="Email Address" data-hi="ईमेल पता">Email Address</label>
+                                    <input type="email" class="form-control" id="email" required 
+                                           placeholder="name@example.com">
+                                </div>
+                                
+                                <div class="col-12">
+                                    <label class="form-label" data-en="Address" data-hi="पता">Address</label>
+                                    <textarea class="form-control" id="address" rows="3" 
+                                              placeholder="Enter complete address for puja" required></textarea>
+                                </div>
+                                
+                                <div class="col-12">
+                                    <label class="form-label" data-en="Special Instructions (Optional)" data-hi="विशेष निर्देश (वैकल्पिक)">Special Instructions (Optional)</label>
+                                    <textarea class="form-control" id="instructions" rows="2" 
+                                              placeholder="Any specific requirements or instructions"></textarea>
+                                </div>
+                                
+                                <div class="col-12">
+                                    <div class="alert alert-info">
+                                        <i class="fas fa-info-circle me-2"></i>
+                                        <span data-en="You will be redirected to secure payment gateway after form submission." data-hi="फॉर्म जमा करने के बाद आपको सुरक्षित भुगतान गेटवे पर पुनः निर्देशित किया जाएगा।">You will be redirected to secure payment gateway after form submission.</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="col-12 text-center">
+                                    <button type="submit" class="btn btn-warning btn-lg px-5">
+                                        <i class="fas fa-calendar-check me-2"></i> <span data-en="Proceed to Payment" data-hi="भुगतान के लिए आगे बढ़ें">Proceed to Payment</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="py-5">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="fw-bold" data-en="What Our Customers Say" data-hi="हमारे ग्राहक क्या कहते हैं">What Our Customers Say</h2>
+                <p class="text-muted" data-en="Trusted by thousands of families" data-hi="हजारों परिवारों द्वारा विश्वसनीय">Trusted by thousands of families</p>
+            </div>
+            
+            <div class="row g-4" id="testimonialsList">
+                <!-- Testimonials will be loaded dynamically -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="py-5 bg-light" id="contact">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="fw-bold" data-en="Contact Us" data-hi="संपर्क करें">Contact Us</h2>
+                <p class="text-muted" data-en="Get in touch for any queries or support" data-hi="किसी भी प्रश्न या सहायता के लिए संपर्क करें">Get in touch for any queries or support</p>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <div class="card border-0 shadow-sm h-100">
+                        <div class="card-body">
+                            <div class="d-flex align-items-start mb-4">
+                                <div class="feature-icon me-3">
+                                    <i class="fas fa-map-marker-alt fa-2x text-primary"></i>
+                                </div>
+                                <div>
+                                    <h5 data-en="Our Address" data-hi="हमारा पता">Our Address</h5>
+                                    <p class="text-muted mb-0">123 Temple Street,<br>New Delhi, India 110001</p>
+                                </div>
+                            </div>
+                            
+                            <div class="d-flex align-items-start mb-4">
+                                <div class="feature-icon me-3">
+                                    <i class="fas fa-phone fa-2x text-success"></i>
+                                </div>
+                                <div>
+                                    <h5 data-en="Phone Number" data-hi="फ़ोन नंबर">Phone Number</h5>
+                                    <p class="text-muted mb-0">+91 98765 43210<br>+91 12345 67890</p>
+                                </div>
+                            </div>
+                            
+                            <div class="d-flex align-items-start">
+                                <div class="feature-icon me-3">
+                                    <i class="fas fa-envelope fa-2x text-warning"></i>
+                                </div>
+                                <div>
+                                    <h5 data-en="Email Address" data-hi="ईमेल पता">Email Address</h5>
+                                    <p class="text-muted mb-0">amanguptawork01@gmail.com<br>amandeepyt45@gmail.com</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-8">
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-body">
+                            <form class="contact-form" onsubmit="submitContact(event)">
+                                <div class="row g-3">
+                                    <div class="col-md-6">
+                                        <input type="text" class="form-control" placeholder="Your Name" required data-en-placeholder="Your Name" data-hi-placeholder="आपका नाम">
+                                    </div>
+                                    <div class="col-md-6">
+                                        <input type="email" class="form-control" placeholder="Email Address" required data-en-placeholder="Email Address" data-hi-placeholder="ईमेल पता">
+                                    </div>
+                                    <div class="col-12">
+                                        <input type="text" class="form-control" placeholder="Subject" required data-en-placeholder="Subject" data-hi-placeholder="विषय">
+                                    </div>
+                                    <div class="col-12">
+                                        <textarea class="form-control" rows="5" placeholder="Your Message" required data-en-placeholder="Your Message" data-hi-placeholder="आपका संदेश"></textarea>
+                                    </div>
+                                    <div class="col-12">
+                                        <button type="submit" class="btn btn-warning btn-lg">
+                                            <i class="fas fa-paper-plane me-2"></i> <span data-en="Send Message" data-hi="संदेश भेजें">Send Message</span>
+                                        </button>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white pt-5 pb-3">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <h5 class="fw-bold mb-3">PujaSeva</h5>
+                    <p data-en="Your trusted online platform for booking verified puja services with experienced pandits." data-hi="अनुभवी पंडितों के साथ सत्यापित पूजा सेवाओं को बुक करने के लिए आपका विश्वसनीय ऑनलाइन प्लेटफॉर्म।">Your trusted online platform for booking verified puja services with experienced pandits.</p>
+                    <div class="social-icons mt-4">
+                        <a href="#" class="text-white me-3" title="Follow us on Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="text-white me-3" title="Follow us on Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-white me-3" title="Follow us on Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-white" title="Subscribe on YouTube"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h6 class="fw-bold" data-en="Quick Links" data-hi="त्वरित लिंक">Quick Links</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="#home" class="text-white-50 text-decoration-none" data-en="Home" data-hi="होम">Home</a></li>
+                        <li><a href="#services" class="text-white-50 text-decoration-none" data-en="Puja Services" data-hi="पूजा सेवाएं">Puja Services</a></li>
+                        <li><a href="#booking" class="text-white-50 text-decoration-none" data-en="Book Now" data-hi="अभी बुक करें">Book Now</a></li>
+                        <li><a href="#contact" class="text-white-50 text-decoration-none" data-en="Contact" data-hi="संपर्क करें">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h6 class="fw-bold" data-en="Services" data-hi="सेवाएं">Services</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="text-white-50 text-decoration-none" data-en="Online Puja Booking" data-hi="ऑनलाइन पूजा बुकिंग">Online Puja Booking</a></li>
+                        <li><a href="#" class="text-white-50 text-decoration-none" data-en="Donation" data-hi="दान">Donation</a></li>
+                        <li><a href="#" class="text-white-50 text-decoration-none" data-en="Puja Consultation" data-hi="पूजा परामर्श">Puja Consultation</a></li>
+                        <li><a href="#" class="text-white-50 text-decoration-none" data-en="Samagri Delivery" data-hi="सामग्री वितरण">Samagri Delivery</a></li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h6 class="fw-bold" data-en="Contact Us" data-hi="संपर्क करें">Contact Us</h6>
+                    <ul class="list-unstyled">
+                        <li class="mb-2">
+                            <i class="fas fa-phone me-2"></i> +91 98765 43210
+                        </li>
+                        <li class="mb-2">
+                            <i class="fas fa-envelope me-2"></i> amanguptawork01@gmail.com
+                        </li>
+                        <li class="mb-2">
+                            <i class="fas fa-map-marker-alt me-2"></i> <span data-en="Delhi, India" data-hi="दिल्ली, भारत">Delhi, India</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <hr class="bg-light">
+            
+            <div class="row">
+                <div class="col-md-6">
+                    <p class="mb-0">© 2024 PujaSeva. <span data-en="All rights reserved." data-hi="सर्वाधिकार सुरक्षित।">All rights reserved.</span></p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <a href="#" class="text-white-50 text-decoration-none me-3" data-en="Privacy Policy" data-hi="गोपनीयता नीति">Privacy Policy</a>
+                    <a href="#" class="text-white-50 text-decoration-none" data-en="Terms of Service" data-hi="सेवा की शर्तें">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modals -->
+
+    <!-- Login Modal -->
+    <div class="modal fade" id="loginModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" data-en="Login to PujaSeva" data-hi="पूजासेवा में लॉगिन करें">Login to PujaSeva</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" title="Close" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="loginForm" onsubmit="submitLogin(event)">
+                        <div class="mb-3">
+                            <label class="form-label" data-en="Email Address" data-hi="ईमेल पता">Email Address</label>
+                            <input type="email" class="form-control" id="loginEmail" placeholder="name@example.com" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label" data-en="Password" data-hi="पासवर्ड">Password</label>
+                            <input type="password" class="form-control" id="loginPassword" placeholder="Enter your password" title="Enter your password" required>
+                        </div>
+                        <div class="mb-3 form-check">
+                            <input type="checkbox" class="form-check-input" id="rememberMe">
+                            <label class="form-check-label" for="rememberMe" data-en="Remember me" data-hi="मुझे याद रखें">Remember me</label>
+                        </div>
+                        <button type="submit" class="btn btn-warning w-100">
+                            <i class="fas fa-sign-in-alt me-2"></i> <span data-en="Login" data-hi="लॉगिन करें">Login</span>
+                        </button>
+                    </form>
+                    <div class="text-center mt-3">
+                        <a href="#" onclick="openForgotPassword()" data-en="Forgot Password?" data-hi="पासवर्ड भूल गए?">Forgot Password?</a>
+                        <p class="mt-2" data-en="Don't have an account?" data-hi="खाता नहीं है?">Don't have an account? 
+                            <a href="#" onclick="switchToRegister()" data-en="Register here" data-hi="यहाँ रजिस्टर करें">Register here</a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div class="modal fade" id="registerModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" data-en="Create New Account" data-hi="नया खाता बनाएं">Create New Account</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" title="Close" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="registerForm" onsubmit="submitRegister(event)">
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label" data-en="First Name" data-hi="पहला नाम">First Name</label>
+                                <input type="text" class="form-control" id="firstName" placeholder="Enter your first name" title="First Name" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label" data-en="Last Name" data-hi="अंतिम नाम">Last Name</label>
+                                <input type="text" class="form-control" id="lastName" placeholder="Enter your last name" title="Last Name" required>
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label" data-en="Email Address" data-hi="ईमेल पता">Email Address</label>
+                                <input type="email" class="form-control" id="registerEmail" placeholder="name@example.com" title="Enter your email address" required>
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label" data-en="Phone Number" data-hi="फ़ोन नंबर">Phone Number</label>
+                                <input type="tel" class="form-control" id="registerPhone" placeholder="+91 98765 43210" title="Enter your phone number" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label" data-en="Password" data-hi="पासवर्ड">Password</label>
+                                <input type="password" class="form-control" id="registerPassword" placeholder="Enter your password" title="Enter your password" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label" data-en="Confirm Password" data-hi="पासवर्ड पुष्टि करें">Confirm Password</label>
+                                <input type="password" class="form-control" id="confirmPassword" placeholder="Confirm your password" title="Confirm your password" required>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-warning w-100 mt-3">
+                            <i class="fas fa-user-plus me-2"></i> <span data-en="Create Account" data-hi="खाता बनाएं">Create Account</span>
+                        </button>
+                    </form>
+                    <div class="text-center mt-3">
+                        <p data-en="Already have an account?" data-hi="पहले से ही एक खाता है?">Already have an account? 
+                            <a href="#" onclick="switchToLogin()" data-en="Login here" data-hi="यहाँ लॉगिन करें">Login here</a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- OTP Verification Modal -->
+    <div class="modal fade" id="otpModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" data-en="Verify OTP" data-hi="ओटीपी सत्यापित करें">Verify OTP</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" title="Close" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <p data-en="Enter the 6-digit OTP sent to your email" data-hi="अपने ईमेल पर भेजे गए 6-अंकीय ओटीपी दर्ज करें">Enter the 6-digit OTP sent to your email</p>
+                    <form id="otpForm" onsubmit="verifyOTP(event)">
+                        <div class="mb-3">
+                            <input type="text" class="form-control text-center" id="otpInput" maxlength="6" required 
+                                   placeholder="000000">
+                        </div>
+                        <button type="submit" class="btn btn-warning w-100">
+                            <i class="fas fa-check-circle me-2"></i> <span data-en="Verify OTP" data-hi="ओटीपी सत्यापित करें">Verify OTP</span>
+                        </button>
+                    </form>
+                    <div class="text-center mt-3">
+                        <p data-en="Didn't receive OTP?" data-hi="ओटीपी प्राप्त नहीं हुआ?">Didn't receive OTP? 
+                            <a href="#" onclick="resendOTP()" data-en="Resend" data-hi="पुनः भेजें">Resend</a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- User Dashboard Modal -->
+    <div class="modal fade" id="dashboardModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title"><i class="fas fa-tachometer-alt me-2"></i> <span data-en="My Dashboard" data-hi="मेरा डैशबोर्ड">My Dashboard</span></h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" title="Close" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div id="dashboardContent">
+                        <!-- Dashboard content will be loaded here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    
+    <!-- Razorpay -->
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+    
+    <script>
+        // ==================== CONFIGURATION ====================
+        // Backend API URL - Change this to your actual Django backend URL
+        const API_BASE_URL = 'http://127.0.0.1:8000/';
+        
+        // ==================== GLOBAL VARIABLES ====================
+        let currentUser = null;
+        let currentLang = 'en';
+        let slideInterval;
+        let currentVerificationEmail = '';
+        
+        // ==================== UTILITY FUNCTIONS ====================
+        
+        // Show alert message
+        function showAlert(message, type = 'success') {
+            const alertDiv = document.createElement('div');
+            alertDiv.className = `alert alert-${type === 'error' ? 'error' : 'success'} position-fixed top-0 end-0 m-3`;
+            alertDiv.style.zIndex = '9999';
+            alertDiv.innerHTML = `
+                <i class="fas fa-${type === 'error' ? 'exclamation-circle' : 'check-circle'} me-2"></i>
+                ${message}
+                <button type="button" class="btn-close float-end" onclick="this.parentElement.remove()"></button>
+            `;
+            
+            document.body.appendChild(alertDiv);
+            
+            setTimeout(() => {
+                if(alertDiv.parentElement) {
+                    alertDiv.remove();
+                }
+            }, 5000);
+        }
+        
+        // Format currency
+        function formatCurrency(amount) {
+            return new Intl.NumberFormat('en-IN', {
+                style: 'currency',
+                currency: 'INR'
+            }).format(amount);
+        }
+        
+        // Format date
+        function formatDate(dateString) {
+            return new Date(dateString).toLocaleDateString('en-IN', {
+                day: '2-digit',
+                month: 'short',
+                year: 'numeric'
+            });
+        }
+        
+        // ==================== AUTHENTICATION FUNCTIONS ====================
+        
+        // Open login modal
+        function openLoginModal() {
+            const loginModal = new bootstrap.Modal(document.getElementById('loginModal'));
+            loginModal.show();
+        }
+        
+        // Open register modal
+        function openRegisterModal() {
+            const registerModal = new bootstrap.Modal(document.getElementById('registerModal'));
+            registerModal.show();
+        }
+        
+        // Switch between login and register modals
+        function switchToRegister() {
+            bootstrap.Modal.getInstance(document.getElementById('loginModal')).hide();
+            setTimeout(() => openRegisterModal(), 300);
+        }
+        
+        function switchToLogin() {
+            bootstrap.Modal.getInstance(document.getElementById('registerModal')).hide();
+            setTimeout(() => openLoginModal(), 300);
+        }
+        
+        // Submit login form
+        async function submitLogin(event) {
+            event.preventDefault();
+            
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            
+            try {
+                const response = await fetch(`${API_BASE_URL}/auth/login/`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        email: email,
+                        password: password
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok) {
+                    // Save tokens to localStorage
+                    localStorage.setItem('accessToken', data.tokens.access);
+                    localStorage.setItem('refreshToken', data.tokens.refresh);
+                    localStorage.setItem('user', JSON.stringify(data.user));
+                    
+                    // Update UI
+                    currentUser = data.user;
+                    updateAuthUI();
+                    
+                    // Close modal
+                    bootstrap.Modal.getInstance(document.getElementById('loginModal')).hide();
+                    
+                    // Show success message
+                    showAlert(currentLang === 'hi' ? 'लॉगिन सफल!' : 'Login successful!');
+                    
+                    // Reset form
+                    document.getElementById('loginForm').reset();
+                    
+                } else {
+                    throw new Error(data.error || 'Login failed');
+                }
+                
+            } catch (error) {
+                showAlert(error.message, 'error');
+            }
+        }
+        
+        // Submit registration form
+        async function submitRegister(event) {
+            event.preventDefault();
+            
+            const firstName = document.getElementById('firstName').value;
+            const lastName = document.getElementById('lastName').value;
+            const email = document.getElementById('registerEmail').value;
+            const phone = document.getElementById('registerPhone').value;
+            const password = document.getElementById('registerPassword').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            
+            if (password !== confirmPassword) {
+                showAlert(currentLang === 'hi' ? 'पासवर्ड मेल नहीं खाते' : 'Passwords do not match', 'error');
+                return;
+            }
+            
+            try {
+                const response = await fetch(`${API_BASE_URL}/auth/register/`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        email: email,
+                        phone: phone,
+                        first_name: firstName,
+                        last_name: lastName,
+                        password: password,
+                        confirm_password: confirmPassword
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok) {
+                    // Save email for OTP verification
+                    currentVerificationEmail = email;
+                    
+                    // Close register modal
+                    bootstrap.Modal.getInstance(document.getElementById('registerModal')).hide();
+                    
+                    // Open OTP modal
+                    setTimeout(() => {
+                        const otpModal = new bootstrap.Modal(document.getElementById('otpModal'));
+                        otpModal.show();
+                    }, 300);
+                    
+                    // Reset form
+                    document.getElementById('registerForm').reset();
+                    
+                } else {
+                    throw new Error(data.error || 'Registration failed');
+                }
+                
+            } catch (error) {
+                showAlert(error.message, 'error');
+            }
+        }
+        
+        // Verify OTP
+        async function verifyOTP(event) {
+            event.preventDefault();
+            
+            const otp = document.getElementById('otpInput').value;
+            
+            try {
+                const response = await fetch(`${API_BASE_URL}/auth/verify-otp/`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        email: currentVerificationEmail,
+                        otp: otp,
+                        purpose: 'registration'
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok) {
+                    // Save tokens and user data
+                    localStorage.setItem('accessToken', data.tokens.access);
+                    localStorage.setItem('refreshToken', data.tokens.refresh);
+                    localStorage.setItem('user', JSON.stringify(data.user));
+                    
+                    // Update UI
+                    currentUser = data.user;
+                    updateAuthUI();
+                    
+                    // Close OTP modal
+                    bootstrap.Modal.getInstance(document.getElementById('otpModal')).hide();
+                    
+                    // Show success message
+                    showAlert(currentLang === 'hi' ? 'पंजीकरण सफल!' : 'Registration successful!');
+                    
+                    // Reset form
+                    document.getElementById('otpForm').reset();
+                    
+                } else {
+                    throw new Error(data.error || 'OTP verification failed');
+                }
+                
+            } catch (error) {
+                showAlert(error.message, 'error');
+            }
+        }
+        
+        // Resend OTP
+        async function resendOTP() {
+            try {
+                const response = await fetch(`${API_BASE_URL}/auth/resend-otp/`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        email: currentVerificationEmail,
+                        purpose: 'registration'
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok) {
+                    showAlert(currentLang === 'hi' ? 'ओटीपी पुनः भेजा गया' : 'OTP resent successfully');
+                } else {
+                    throw new Error(data.error || 'Failed to resend OTP');
+                }
+                
+            } catch (error) {
+                showAlert(error.message, 'error');
+            }
+        }
+        
+        // Update authentication UI
+        function updateAuthUI() {
+            const authLinks = document.getElementById('authLinks');
+            const userDashboardLink = document.getElementById('userDashboardLink');
+            
+            if (currentUser) {
+                // User is logged in
+                authLinks.classList.add('d-none');
+                userDashboardLink.classList.remove('d-none');
+                
+                // Update user name
+                document.getElementById('userName').textContent = currentUser.full_name || currentUser.email;
+                
+                // Pre-fill booking form with user data
+                if (currentUser.email) {
+                    document.getElementById('email').value = currentUser.email;
+                    document.getElementById('fullName').value = currentUser.full_name || '';
+                }
+                
+            } else {
+                // User is not logged in
+                authLinks.classList.remove('d-none');
+                userDashboardLink.classList.add('d-none');
+            }
+        }
+        
+        // Logout
+        function logout() {
+            localStorage.removeItem('accessToken');
+            localStorage.removeItem('refreshToken');
+            localStorage.removeItem('user');
+            currentUser = null;
+            updateAuthUI();
+            showAlert(currentLang === 'hi' ? 'लॉगआउट सफल!' : 'Logged out successfully!');
+        }
+        
+        // Check if user is logged in
+        function checkLoginStatus() {
+            const accessToken = localStorage.getItem('accessToken');
+            const userData = localStorage.getItem('user');
+            
+            if (accessToken && userData) {
+                try {
+                    currentUser = JSON.parse(userData);
+                    updateAuthUI();
+                } catch (error) {
+                    console.error('Error parsing user data:', error);
+                }
+            }
+        }
+        
+        // ==================== API FUNCTIONS ====================
+        
+        // Get auth headers
+        function getAuthHeaders() {
+            const token = localStorage.getItem('accessToken');
+            return {
+                'Content-Type': 'application/json',
+                'Authorization': token ? `Bearer ${token}` : ''
+            };
+        }
+        
+        // Load pujas from API
+        async function loadPujas() {
+            try {
+                const response = await fetch(`${API_BASE_URL}/pujas/`);
+                const data = await response.json();
+                
+                if (response.ok) {
+                    displayPujas(data.results || data);
+                    populatePujaSelect(data.results || data);
+                } else {
+                    // If API fails, show sample data
+                    showSamplePujas();
+                }
+                
+            } catch (error) {
+                console.error('Error loading pujas:', error);
+                showSamplePujas();
+            }
+        }
+        
+        // Display pujas in the UI
+        function displayPujas(pujas) {
+            const pujaList = document.getElementById('pujaList');
+            pujaList.innerHTML = '';
+            
+            pujas.slice(0, 3).forEach(puja => {
+                const pujaCard = `
+                    <div class="col-md-4">
+                        <div class="card puja-card h-100 border-0 shadow-sm">
+                            <div class="card-img-container">
+                                <img src="${puja.main_image || 'https://images.unsplash.com/photo-1603273362474-2a3d9a104e11?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80'}" alt="${puja.name}">
+                            </div>
+                            <div class="card-body">
+                                <h5 class="card-title">${puja.name}</h5>
+                                <p class="card-text text-muted small">${puja.short_description || puja.detailed_description.substring(0, 100)}...</p>
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="fw-bold text-primary">${formatCurrency(puja.base_price)}</span>
+                                    <span class="badge bg-warning">${puja.duration || '2-3 Hours'}</span>
+                                </div>
+                                <button class="btn btn-warning w-100 mt-3" onclick="bookPuja('${puja.id}', '${puja.name}', ${puja.base_price})">
+                                    <i class="fas fa-calendar-check me-2"></i> <span data-en="Book Now" data-hi="अभी बुक करें">Book Now</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                pujaList.innerHTML += pujaCard;
+            });
+        }
+        
+        // Populate puja select dropdown
+        function populatePujaSelect(pujas) {
+            const select = document.getElementById('pujaType');
+            select.innerHTML = '<option value="" data-en="Choose puja..." data-hi="पूजा चुनें...">Choose puja...</option>';
+            
+            pujas.forEach(puja => {
+                const option = document.createElement('option');
+                option.value = puja.id;
+                option.textContent = `${puja.name} - ${formatCurrency(puja.base_price)}`;
+                select.appendChild(option);
+            });
+        }
+        
+        // Show sample pujas (fallback)
+        function showSamplePujas() {
+            const samplePujas = [
+                {
+                    id: '1',
+                    name: 'Ganesh Puja',
+                    short_description: 'Remover of obstacles, god of new beginnings and success',
+                    base_price: 1500,
+                    duration: '2-3 Hours',
+                    main_image: 'gemini3.png'
+                },
+                {
+                    id: '2',
+                    name: 'Satyanarayan Puja',
+                    short_description: 'For peace, prosperity and happiness in family',
+                    base_price: 2500,
+                    duration: '3-4 Hours',
+                    main_image: 'gemini2.png'
+                },
+                {
+                    id: '3',
+                    name: 'Rudrabhishek',
+                    short_description: 'Powerful Shiva puja for health, wealth and removal of negative energies',
+                    base_price: 3500,
+                    duration: '4-5 Hours',
+                    main_image: 'gemini1.png'
+                }
+            ];
+            
+            displayPujas(samplePujas);
+            populatePujaSelect(samplePujas);
+        }
+        
+        // Load testimonials
+        function loadTestimonials() {
+            const testimonials = [
+                {
+                    name: 'Ravi Kumar',
+                    location: 'Delhi',
+                    text: 'Excellent service! The pandit was punctual and performed the Ganesh puja with great devotion. Highly recommended!',
+                    rating: 5
+                },
+                {
+                    name: 'Priya Sharma',
+                    location: 'Mumbai',
+                    text: 'The online booking process was seamless. We booked Satyanarayan puja and everything was perfect. Thank you!',
+                    rating: 4.5
+                },
+                {
+                    name: 'Amit Patel',
+                    location: 'Ahmedabad',
+                    text: 'Professional service, transparent pricing, and genuine pandits. Will definitely use again for our family ceremonies.',
+                    rating: 5
+                }
+            ];
+            
+            const testimonialsList = document.getElementById('testimonialsList');
+            testimonialsList.innerHTML = '';
+            
+            testimonials.forEach(testimonial => {
+                const stars = Array.from({length: 5}, (_, i) => 
+                    i < Math.floor(testimonial.rating) ? 'fas fa-star' : 
+                    i < testimonial.rating ? 'fas fa-star-half-alt' : 'far fa-star'
+                ).map(starClass => `<i class="${starClass}"></i>`).join('');
+                
+                const testimonialCard = `
+                    <div class="col-md-4">
+                        <div class="card testimonial-card border-0 shadow-sm h-100">
+                            <div class="card-body">
+                                <div class="d-flex align-items-center mb-3">
+                                    <div class="avatar me-3">
+                                        <i class="fas fa-user-circle fa-3x text-secondary"></i>
+                                    </div>
+                                    <div>
+                                        <h6 class="mb-0">${testimonial.name}</h6>
+                                        <small class="text-muted">${testimonial.location}</small>
+                                    </div>
+                                </div>
+                                <p class="card-text">${testimonial.text}</p>
+                                <div class="text-warning">
+                                    ${stars}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                testimonialsList.innerHTML += testimonialCard;
+            });
+        }
+        
+        // ==================== BOOKING FUNCTIONS ====================
+        
+        // Book a puja
+        function bookPuja(pujaId, pujaName, price) {
+            if (!currentUser) {
+                showAlert(currentLang === 'hi' ? 'कृपया पहले लॉगिन करें' : 'Please login first', 'error');
+                openLoginModal();
+                return;
+            }
+            
+            // Set the selected puja
+            document.getElementById('pujaType').value = pujaId;
+            
+            // Scroll to booking form
+            document.getElementById('booking').scrollIntoView({behavior: 'smooth'});
+            
+            // Show success message
+            const message = currentLang === 'hi' 
+                ? `चयनित ${pujaName} - ${formatCurrency(price)}` 
+                : `Selected ${pujaName} - ${formatCurrency(price)}`;
+            showAlert(message, 'success');
+        }
+        
+        // Submit booking
+        async function submitBooking(event) {
+            event.preventDefault();
+            
+            if (!currentUser) {
+                showAlert(currentLang === 'hi' ? 'कृपया पहले लॉगिन करें' : 'Please login first', 'error');
+                openLoginModal();
+                return;
+            }
+            
+            const pujaId = document.getElementById('pujaType').value;
+            const date = document.getElementById('bookingDate').value;
+            const time = document.getElementById('bookingTime').value;
+            const phone = document.getElementById('phone').value;
+            const name = document.getElementById('fullName').value;
+            const email = document.getElementById('email').value;
+            const address = document.getElementById('address').value;
+            const instructions = document.getElementById('instructions').value;
+            
+            // Validate form
+            if(!pujaId || !date || !time || !name || !email || !phone || !address) {
+                const message = currentLang === 'hi' 
+                    ? 'कृपया सभी आवश्यक फ़ील्ड भरें' 
+                    : 'Please fill all required fields';
+                showAlert(message, 'error');
+                return;
+            }
+            
+            // Show loading
+            const submitBtn = event.target.querySelector('button[type="submit"]');
+            const originalText = submitBtn.innerHTML;
+            const loadingText = currentLang === 'hi' 
+                ? '<span class="loading-spinner"></span> प्रसंस्करण...' 
+                : '<span class="loading-spinner"></span> Processing...';
+            submitBtn.innerHTML = loadingText;
+            submitBtn.disabled = true;
+            
+            try {
+                // First, create payment order
+                const paymentResponse = await fetch(`${API_BASE_URL}/payments/create-order/`, {
+                    method: 'POST',
+                    headers: getAuthHeaders(),
+                    body: JSON.stringify({
+                        amount: 1500, // This should come from puja price
+                        currency: 'INR',
+                        booking_id: null // Will be updated after booking creation
+                    })
+                });
+                
+                const paymentData = await paymentResponse.json();
+                
+                if (paymentResponse.ok) {
+                    // Create booking
+                    const bookingResponse = await fetch(`${API_BASE_URL}/bookings/`, {
+                        method: 'POST',
+                        headers: getAuthHeaders(),
+                        body: JSON.stringify({
+                            puja: pujaId,
+                            puja_date: date,
+                            puja_time: time,
+                            full_name: name,
+                            email: email,
+                            phone: phone,
+                            address: address,
+                            special_instructions: instructions,
+                            payment_id: paymentData.order_id
+                        })
+                    });
+                    
+                    const bookingData = await response.json();
+                    
+                    if (response.ok) {
+                        // Initiate Razorpay payment
+                        initiateRazorpayPayment(paymentData, bookingData);
+                        
+                        // Reset form
+                        event.target.reset();
+                        
+                    } else {
+                        throw new Error(bookingData.error || 'Booking creation failed');
+                    }
+                    
+                } else {
+                    throw new Error(paymentData.error || 'Payment order creation failed');
+                }
+                
+            } catch (error) {
+                showAlert(error.message, 'error');
+                
+                // For demo purposes, simulate success
+                setTimeout(() => {
+                    const successMessage = currentLang === 'hi' 
+                        ? 'बुकिंग सफलतापूर्वक जमा की गई! भुगतान के लिए पुनः निर्देशित...' 
+                        : 'Booking submitted successfully! Redirecting to payment...';
+                    showAlert(successMessage, 'success');
+                    
+                    event.target.reset();
+                    submitBtn.innerHTML = originalText;
+                    submitBtn.disabled = false;
+                    
+                    // Simulate payment redirect
+                    setTimeout(() => {
+                        simulatePayment();
+                    }, 2000);
+                }, 1500);
+            }
+        }
+        
+        // Initiate Razorpay payment
+        function initiateRazorpayPayment(paymentData, bookingData) {
+            const options = {
+                "key": "rzp_test_YOUR_KEY_ID", // Replace with your Razorpay key
+                "amount": paymentData.amount,
+                "currency": paymentData.currency,
+                "name": "PujaSeva",
+                "description": `Booking for ${bookingData.puja_name}`,
+                "order_id": paymentData.order_id,
+                "handler": async function(response) {
+                    // Verify payment
+                    try {
+                        const verifyResponse = await fetch(`${API_BASE_URL}/payments/verify/`, {
+                            method: 'POST',
+                            headers: getAuthHeaders(),
+                            body: JSON.stringify({
+                                razorpay_payment_id: response.razorpay_payment_id,
+                                razorpay_order_id: response.razorpay_order_id,
+                                razorpay_signature: response.razorpay_signature,
+                                booking_id: bookingData.id
+                            })
+                        });
+                        
+                        const verifyData = await verifyResponse.json();
+                        
+                        if (verifyResponse.ok) {
+                            showAlert(currentLang === 'hi' ? 'भुगतान सफल! बुकिंग पुष्टि हुई।' : 'Payment successful! Booking confirmed.');
+                            // Update booking status
+                        } else {
+                            throw new Error(verifyData.error || 'Payment verification failed');
+                        }
+                        
+                    } catch (error) {
+                        showAlert(error.message, 'error');
+                    }
+                },
+                "prefill": {
+                    "name": currentUser.full_name,
+                    "email": currentUser.email,
+                    "contact": document.getElementById('phone').value
+                },
+                "theme": {
+                    "color": "#f59e0b"
+                }
+            };
+            
+            const rzp = new Razorpay(options);
+            rzp.open();
+        }
+        
+        // Simulate payment (for demo)
+        function simulatePayment() {
+            const message = currentLang === 'hi' 
+                ? 'भुगतान पृष्ठ यहां खुल जाएगा। डेमो के लिए: भुगतान सफल!' 
+                : 'Payment page would open here. For demo: Payment successful!';
+            showAlert(message, 'success');
+        }
+        
+        // ==================== DASHBOARD FUNCTIONS ====================
+        
+        // Open dashboard
+        function openDashboard() {
+            if (!currentUser) {
+                showAlert(currentLang === 'hi' ? 'कृपया पहले लॉगिन करें' : 'Please login first', 'error');
+                openLoginModal();
+                return;
+            }
+            
+            loadDashboard();
+            const dashboardModal = new bootstrap.Modal(document.getElementById('dashboardModal'));
+            dashboardModal.show();
+        }
+        
+        // Load dashboard data
+        async function loadDashboard() {
+            const dashboardContent = document.getElementById('dashboardContent');
+            dashboardContent.innerHTML = '<div class="text-center"><div class="loading-spinner"></div></div>';
+            
+            try {
+                // Load user bookings
+                const bookingsResponse = await fetch(`${API_BASE_URL}/users/bookings/`, {
+                    headers: getAuthHeaders()
+                });
+                
+                const bookingsData = await bookingsResponse.json();
+                
+                let bookingsHTML = '';
+                if (bookingsResponse.ok && bookingsData.length > 0) {
+                    bookingsHTML = bookingsData.map(booking => `
+                        <div class="card mb-3">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between">
+                                    <div>
+                                        <h6>${booking.puja_name}</h6>
+                                        <small class="text-muted">${formatDate(booking.puja_date)} at ${booking.puja_time}</small>
+                                        <br>
+                                        <span class="badge bg-${getStatusColor(booking.status)}">${booking.status}</span>
+                                    </div>
+                                    <div class="text-end">
+                                        <strong>${formatCurrency(booking.total_amount)}</strong>
+                                        <br>
+                                        <small>Booking ID: ${booking.booking_id}</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    `).join('');
+                } else {
+                    bookingsHTML = '<p class="text-center text-muted" data-en="No bookings yet" data-hi="अभी तक कोई बुकिंग नहीं">No bookings yet</p>';
+                }
+                
+                // Update dashboard content
+                dashboardContent.innerHTML = `
+                    <div class="row">
+                        <div class="col-md-4">
+                            <div class="card bg-primary text-white mb-3">
+                                <div class="card-body text-center">
+                                    <h1 class="display-6">${bookingsData?.length || 0}</h1>
+                                    <p class="mb-0" data-en="Total Bookings" data-hi="कुल बुकिंग">Total Bookings</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card bg-success text-white mb-3">
+                                <div class="card-body text-center">
+                                    <h1 class="display-6">${bookingsData?.filter(b => b.status === 'completed').length || 0}</h1>
+                                    <p class="mb-0" data-en="Completed" data-hi="पूर्ण हुआ">Completed</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card bg-warning text-white mb-3">
+                                <div class="card-body text-center">
+                                    <h1 class="display-6">${bookingsData?.filter(b => b.status === 'pending' || b.status === 'confirmed').length || 0}</h1>
+                                    <p class="mb-0" data-en="Upcoming" data-hi="आगामी">Upcoming</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <h5 class="mt-4" data-en="Recent Bookings" data-hi="हाल की बुकिंग">Recent Bookings</h5>
+                    ${bookingsHTML}
+                    
+                    <div class="text-center mt-4">
+                        <button class="btn btn-outline-primary" onclick="showMyBookings()" data-en="View All Bookings" data-hi="सभी बुकिंग देखें">View All Bookings</button>
+                    </div>
+                `;
+                
+            } catch (error) {
+                console.error('Error loading dashboard:', error);
+                dashboardContent.innerHTML = `
+                    <div class="alert alert-error">
+                        <i class="fas fa-exclamation-circle me-2"></i>
+                        ${currentLang === 'hi' ? 'डैशबोर्ड लोड करने में त्रुटि' : 'Error loading dashboard'}
+                    </div>
+                `;
+            }
+        }
+        
+        // Show user profile
+        function showProfile() {
+            const dashboardContent = document.getElementById('dashboardContent');
+            
+            dashboardContent.innerHTML = `
+                <h5 data-en="My Profile" data-hi="मेरी प्रोफ़ाइल">My Profile</h5>
+                <div class="card">
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-3 text-center">
+                                <i class="fas fa-user-circle fa-5x text-secondary mb-3"></i>
+                                <button class="btn btn-sm btn-outline-primary w-100" data-en="Change Photo" data-hi="फोटो बदलें">Change Photo</button>
+                            </div>
+                            <div class="col-md-9">
+                                <form id="profileForm">
+                                    <div class="row g-3">
+                                        <div class="col-md-6">
+                                            <label class="form-label" data-en="First Name" data-hi="पहला नाम">First Name</label>
+                                            <input type="text" class="form-control" value="${currentUser?.first_name || ''}">
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label class="form-label" data-en="Last Name" data-hi="अंतिम नाम">Last Name</label>
+                                            <input type="text" class="form-control" value="${currentUser?.last_name || ''}">
+                                        </div>
+                                        <div class="col-12">
+                                            <label class="form-label" data-en="Email" data-hi="ईमेल">Email</label>
+                                            <input type="email" class="form-control" value="${currentUser?.email || ''}" readonly>
+                                        </div>
+                                        <div class="col-12">
+                                            <label class="form-label" data-en="Phone" data-hi="फ़ोन">Phone</label>
+                                            <input type="tel" class="form-control" value="${currentUser?.phone || ''}">
+                                        </div>
+                                        <div class="col-12">
+                                            <label class="form-label" data-en="Address" data-hi="पता">Address</label>
+                                            <textarea class="form-control" rows="3">${currentUser?.address || ''}</textarea>
+                                        </div>
+                                        <div class="col-12">
+                                            <button type="submit" class="btn btn-warning" data-en="Update Profile" data-hi="प्रोफ़ाइल अपडेट करें">Update Profile</button>
+                                            <button class="btn btn-outline-secondary ms-2" onclick="changePassword()" data-en="Change Password" data-hi="पासवर्ड बदलें">Change Password</button>
+                                        </div>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+        
+        // Show user bookings
+        function showMyBookings() {
+            const dashboardContent = document.getElementById('dashboardContent');
+            dashboardContent.innerHTML = `
+                <h5 data-en="My Bookings" data-hi="मेरी बुकिंग">My Bookings</h5>
+                <p class="text-muted" data-en="All your puja bookings" data-hi="आपकी सभी पूजा बुकिंग">All your puja bookings</p>
+                <div id="bookingsList" class="text-center">
+                    <div class="loading-spinner"></div>
+                </div>
+            `;
+            
+            // Load bookings via API
+            setTimeout(() => {
+                loadBookings();
+            }, 1000);
+        }
+        
+        // Load bookings
+        async function loadBookings() {
+            try {
+                const response = await fetch(`${API_BASE_URL}/users/bookings/`, {
+                    headers: getAuthHeaders()
+                });
+                
+                const data = await response.json();
+                const bookingsList = document.getElementById('bookingsList');
+                
+                if (response.ok && data.length > 0) {
+                    bookingsList.innerHTML = data.map(booking => `
+                        <div class="card mb-3">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between align-items-start">
+                                    <div>
+                                        <h6>${booking.puja_name}</h6>
+                                        <small class="text-muted">
+                                            <i class="far fa-calendar me-1"></i> ${formatDate(booking.puja_date)}
+                                            <i class="far fa-clock ms-3 me-1"></i> ${booking.puja_time}
+                                        </small>
+                                        <br>
+                                        <span class="badge bg-${getStatusColor(booking.status)} mt-2">${booking.status}</span>
+                                    </div>
+                                    <div class="text-end">
+                                        <strong>${formatCurrency(booking.total_amount)}</strong>
+                                        <br>
+                                        <small class="text-muted">ID: ${booking.booking_id}</small>
+                                        <br>
+                                        ${booking.status === 'pending' || booking.status === 'confirmed' ? 
+                                            `<button class="btn btn-sm btn-outline-danger mt-2" onclick="cancelBooking('${booking.id}')" data-en="Cancel" data-hi="रद्द करें">Cancel</button>` : 
+                                            ''
+                                        }
+                                    </div>
+                                </div>
+                                <div class="mt-3">
+                                    <small><strong data-en="Address:" data-hi="पता:">Address:</strong> ${booking.full_address}</small>
+                                    ${booking.special_instructions ? 
+                                        `<br><small><strong data-en="Instructions:" data-hi="निर्देश:">Instructions:</strong> ${booking.special_instructions}</small>` : 
+                                        ''
+                                    }
+                                </div>
+                            </div>
+                        </div>
+                    `).join('');
+                } else {
+                    bookingsList.innerHTML = `
+                        <div class="text-center py-5">
+                            <i class="far fa-calendar fa-3x text-muted mb-3"></i>
+                            <h5 data-en="No Bookings Yet" data-hi="अभी तक कोई बुकिंग नहीं">No Bookings Yet</h5>
+                            <p class="text-muted" data-en="You haven't made any bookings yet" data-hi="आपने अभी तक कोई बुकिंग नहीं की है">You haven't made any bookings yet</p>
+                            <a href="#booking" class="btn btn-warning" onclick="bootstrap.Modal.getInstance(document.getElementById('dashboardModal')).hide()">
+                                <i class="fas fa-calendar-check me-2"></i> <span data-en="Book Your First Puja" data-hi="अपनी पहली पूजा बुक करें">Book Your First Puja</span>
+                            </a>
+                        </div>
+                    `;
+                }
+                
+            } catch (error) {
+                console.error('Error loading bookings:', error);
+                document.getElementById('bookingsList').innerHTML = `
+                    <div class="alert alert-error">
+                        <i class="fas fa-exclamation-circle me-2"></i>
+                        ${currentLang === 'hi' ? 'बुकिंग लोड करने में त्रुटि' : 'Error loading bookings'}
+                    </div>
+                `;
+            }
+        }
+        
+        // Get status color
+        function getStatusColor(status) {
+            switch(status.toLowerCase()) {
+                case 'completed': return 'success';
+                case 'confirmed': return 'primary';
+                case 'pending': return 'warning';
+                case 'cancelled': return 'danger';
+                default: return 'secondary';
+            }
+        }
+        
+        // Cancel booking
+        async function cancelBooking(bookingId) {
+            if (!confirm(currentLang === 'hi' ? 'क्या आप वाकई इस बुकिंग को रद्द करना चाहते हैं?' : 'Are you sure you want to cancel this booking?')) {
+                return;
+            }
+            
+            try {
+                const response = await fetch(`${API_BASE_URL}/bookings/${bookingId}/cancel/`, {
+                    method: 'PUT',
+                    headers: getAuthHeaders()
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok) {
+                    showAlert(currentLang === 'hi' ? 'बुकिंग रद्द कर दी गई' : 'Booking cancelled successfully');
+                    loadBookings(); // Refresh the list
+                } else {
+                    throw new Error(data.error || 'Failed to cancel booking');
+                }
+                
+            } catch (error) {
+                showAlert(error.message, 'error');
+            }
+        }
+        
+        // Change password
+        function changePassword() {
+            // Implement password change functionality
+            showAlert(currentLang === 'hi' ? 'पासवर्ड बदलने का फीचर जल्द ही उपलब्ध होगा' : 'Password change feature coming soon');
+        }
+        
+        // ==================== CONTACT FORM ====================
+        
+        // Submit contact form
+        async function submitContact(event) {
+            event.preventDefault();
+            
+            const formData = {
+                name: event.target.querySelector('input[type="text"]').value,
+                email: event.target.querySelector('input[type="email"]').value,
+                subject: event.target.querySelectorAll('input[type="text"]')[1].value,
+                message: event.target.querySelector('textarea').value
+            };
+            
+            try {
+                // Here you would typically send the contact form to your backend
+                // For now, we'll simulate success
+                
+                const message = currentLang === 'hi' 
+                    ? 'संदेश सफलतापूर्वक भेजा गया! हम जल्द ही आपसे संपर्क करेंगे।' 
+                    : 'Message sent successfully! We will contact you soon.';
+                showAlert(message, 'success');
+                
+                event.target.reset();
+                
+            } catch (error) {
+                showAlert(error.message, 'error');
+            }
+        }
+        
+        // ==================== LANGUAGE FUNCTIONS ====================
+        
+        // Language switcher
+        document.getElementById('languageSelect').addEventListener('change', function() {
+            const lang = this.value;
+            currentLang = lang;
+            
+            // Update all elements with data attributes
+            document.querySelectorAll('[data-en], [data-hi]').forEach(element => {
+                if (lang === 'hi') {
+                    // Change to Hindi
+                    if (element.hasAttribute('data-hi')) {
+                        if (element.tagName === 'INPUT' || element.tagName === 'TEXTAREA') {
+                            // Handle placeholders
+                            if (element.hasAttribute('data-hi-placeholder')) {
+                                element.setAttribute('placeholder', element.getAttribute('data-hi-placeholder'));
+                            }
+                        } else {
+                            element.textContent = element.getAttribute('data-hi');
+                        }
+                    }
+                } else {
+                    // Change to English
+                    if (element.hasAttribute('data-en')) {
+                        if (element.tagName === 'INPUT' || element.tagName === 'TEXTAREA') {
+                            // Handle placeholders
+                            if (element.hasAttribute('data-en-placeholder')) {
+                                element.setAttribute('placeholder', element.getAttribute('data-en-placeholder'));
+                            }
+                        } else {
+                            element.textContent = element.getAttribute('data-en');
+                        }
+                    }
+                }
+            });
+            
+            // Update navbar brand
+            if (lang === 'hi') {
+                document.querySelector('.navbar-brand span').textContent = 'पूजासेवा';
+            } else {
+                document.querySelector('.navbar-brand span').textContent = 'PujaSeva';
+            }
+        });
+        
+        // ==================== SLIDER FUNCTIONS ====================
+        
+        // Photo Slider Auto-Play with Progress Bar
+        function startSlider() {
+            const carousel = new bootstrap.Carousel(document.getElementById('pujaCarousel'), {
+                interval: 5000,
+                wrap: true,
+                pause: 'hover'
+            });
+            
+            // Update progress bar
+            updateProgressBar();
+            
+            // Reset progress bar on slide change
+            document.getElementById('pujaCarousel').addEventListener('slide.bs.carousel', function() {
+                resetProgressBar();
+            });
+            
+            // Start auto progress
+            slideInterval = setInterval(updateProgressBar, 100);
+        }
+        
+        function updateProgressBar() {
+            const progressBar = document.getElementById('sliderProgress');
+            const currentWidth = parseFloat(progressBar.style.width) || 0;
+            const increment = 100 / (5000 / 100); // 5 seconds total
+            
+            if (currentWidth >= 100) {
+                progressBar.style.width = '0%';
+            } else {
+                progressBar.style.width = (currentWidth + increment) + '%';
+            }
+        }
+        
+        function resetProgressBar() {
+            const progressBar = document.getElementById('sliderProgress');
+            progressBar.style.width = '0%';
+        }
+        
+        // Pause slider on hover
+        document.getElementById('pujaCarousel').addEventListener('mouseenter', function() {
+            clearInterval(slideInterval);
+        });
+        
+        document.getElementById('pujaCarousel').addEventListener('mouseleave', function() {
+            startSlider();
+        });
+        
+        // ==================== INITIALIZATION ====================
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set min date for booking
+            const today = new Date().toISOString().split('T')[0];
+            const dateInput = document.getElementById('bookingDate');
+            if(dateInput) {
+                dateInput.min = today;
+            }
+            
+            // Start the slider
+            startSlider();
+            
+            // Check login status
+            checkLoginStatus();
+            
+            // Load pujas
+            loadPujas();
+            
+            // Load testimonials
+            loadTestimonials();
+            
+            // Smooth scrolling for anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    if(targetId !== '#') {
+                        const targetElement = document.querySelector(targetId);
+                        if(targetElement) {
+                            targetElement.scrollIntoView({
+                                behavior: 'smooth',
+                                block: 'start'
+                            });
+                        }
+                    }
+                });
+            });
+            
+            // Keyboard navigation for slider
+            document.addEventListener('keydown', function(e) {
+                if(e.key === 'ArrowRight') {
+                    const carousel = bootstrap.Carousel.getInstance(document.getElementById('pujaCarousel'));
+                    carousel.next();
+                    resetProgressBar();
+                } else if(e.key === 'ArrowLeft') {
+                    const carousel = bootstrap.Carousel.getInstance(document.getElementById('pujaCarousel'));
+                    carousel.prev();
+                    resetProgressBar();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
