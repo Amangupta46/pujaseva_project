@@ -1,3 +1,4 @@
+
 from django.contrib import admin
 from django.contrib.auth.admin import UserAdmin as BaseUserAdmin
 from django.utils.html import format_html
@@ -286,6 +287,3 @@ admin.site.register(PujaCategory)
 admin.site.register(Pandit, PanditAdmin)
 admin.site.register(Payment, PaymentAdmin)
 admin.site.register(Donation, DonationAdmin)
-
-python -m venv .venv
-.\.venv\Scripts\activate
