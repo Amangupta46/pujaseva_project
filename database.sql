@@ -1,5 +1,7 @@
 -- Create Database
-CREATE DATABASE IF NOT EXISTS pujaseva_db CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+CREATE DATABASE IF NOT EXISTS pujaseva_db
+    DEFAULT CHARACTER SET utf8mb4
+    DEFAULT COLLATE utf8mb4_unicode_ci;
 USE pujaseva_db;
 
 -- Users Table
